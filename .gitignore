@@ -1,0 +1,9 @@
+# local data: price snapshots, garage, photos, certificates, secrets
+/data/
+.env
+node_modules/
+/web/dist/
+/web/public/ort/
+/web/public/models/
+/bin/
+.DS_Store

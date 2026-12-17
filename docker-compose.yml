@@ -1,0 +1,20 @@
+# Start with:  LAKHSPOT_PUBLIC_HOSTS="$(ipconfig getifaddr en0),$(scutil --get LocalHostName).local" docker compose up --build
+# The container cannot see the Mac's Wi-Fi address, so it is passed in.
+# Certificates and the plate model must exist first (see README steps 2-3):
+# the model file is baked in at build time from web/public/models.
+services:
+  lakhspot:
+    build: .
+    ports:
+      - "8443:8443"
+      - "8080:8080"
+    environment:
+      LAKHSPOT_PUBLIC_HOSTS: ${LAKHSPOT_PUBLIC_HOSTS:?set LAKHSPOT_PUBLIC_HOSTS to the Mac's Wi-Fi IP and hostname}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma3:4b}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:-}
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

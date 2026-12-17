@@ -1,0 +1,268 @@
+# LakhSpot
+
+Car spotting for Sri Lankan roads. Point your phone at a car, see what that model is
+**advertised for in Sri Lanka (in lakh)**, and add it to your garage. Friends on the same
+Wi-Fi join with a QR code and compete on a leaderboard.
+
+- Runs on your Mac. Phones open it in Safari: nothing to install, no sticker on any car.
+- Number plates are blacked out **on the phone** before a photo is sent anywhere.
+- Car recognition is a local Ollama model on the Mac. No cloud AI, no analytics, no paid API.
+- Prices come from a dated local snapshot of Sri Lankan classified ads. They are
+  **asking prices, never sale prices**, and the AI model never produces a price.
+
+## Shortest path: Terminal to scanning a car
+
+First time only (needs internet):
+
+```sh
+cd ~/development/lakhspot
+brew install go mkcert ollama          # skip the ones you have
+ollama serve &                         # or open the Ollama app
+ollama pull gemma3:4b                  # about 3.3 GB, one time
+make setup                             # packages, plate model, HTTPS certificate (asks for your Mac password once)
+make import ARGS=-fetch                # downloads the price snapshot and builds the local catalogue
+```
+
+Every time:
+
+```sh
+cd ~/development/lakhspot
+make run
+```
+
+Then:
+
+1. On the Mac open **https://localhost:8443**. It shows a QR code.
+2. First time on an iPhone: open the **"First time on a phone"** address the server prints
+   (for example `http://192.168.1.20:8080`) in Safari and follow its 4 steps to trust the Mac.
+3. Scan the QR with the iPhone camera. Tap **Open camera**, frame the car, **Capture**,
+   check the black box covers the plate, tick the box, **Send masked photo**.
+4. Read the price card, **Save to garage**.
+
+Stop with **Ctrl+C** in the Terminal running `make run`. Stop Ollama with `pkill ollama`
+(or quit the Ollama app).
+
+## What each step does
+
+| Command | What it does |
+| --- | --- |
+| `npm --prefix web install` | Frontend packages (Svelte, Vite, ONNX Runtime Web). |
+| `./scripts/fetch-models.sh` | Downloads the plate detector (7.8 MB) and checks its SHA-256. |
+| `./scripts/setup-certs.sh` | Makes an HTTPS certificate for this Mac's current IP and hostname with mkcert. Run it again if the Mac's IP changes. |
+| `./bin/lakhspot-import -fetch` | Downloads the snapshot to `data/raw/`, then builds `data/catalogue/observations.json`. |
+| `./bin/lakhspot-import` | Re-imports from the file already on disk (works offline). |
+| `./bin/lakhspot-import -snapshot /path/file.json -csv dealer.csv` | Import from any path, plus an optional dealer CSV. |
+| `make run` | Builds the frontend and the Go server, then serves both on port 8443. |
+| `make test` | Go tests and frontend unit tests. |
+
+After the first setup the scanner works with no internet: the browser runtime, the plate
+model and the price catalogue are all served from the Mac. (Supabase login, if you turn it
+on, does need internet.)
+
+### iPhone trust steps (once per phone)
+
+The camera only works on a trusted HTTPS page. `setup-certs.sh` creates a private
+certificate authority on your Mac; the phone has to trust it once:
+
+1. On the phone, open the setup address from the server output in **Safari**.
+2. Tap **Download certificate**, then **Allow**.
+3. **Settings → Profile Downloaded → Install.**
+4. **Settings → General → About → Certificate Trust Settings →** switch on the mkcert certificate.
+
+Only the CA's public certificate is offered to phones. The CA private key stays in
+mkcert's folder on the Mac, and the Ollama endpoint is never exposed to the network.
+
+## Login and database (Supabase, optional)
+
+Out of the box there is **no login**: each browser gets an anonymous player (a server-issued
+cookie) and everything is stored in local JSON files.
+
+To use free Supabase accounts and keep the garage in Supabase Postgres instead:
+
+1. Create a Supabase project (free plan).
+2. In **SQL Editor**, paste and run [`supabase/schema.sql`](supabase/schema.sql).
+3. Copy `.env.example` to `.env` and fill `SUPABASE_URL`, `SUPABASE_ANON_KEY`
+   (the "publishable"/anon key) and `SUPABASE_SECRET_KEY` (the "secret"/service_role key).
+4. `make run`. Players now sign up with email + password (no confirmation email needed).
+
+The keys stay in `.env` on the Mac. Phones only ever talk to the Mac; the Go server talks
+to Supabase. Photos stay on the Mac in both modes.
+
+## Price data
+
+**Source.** A dated snapshot of Sri Lankan used-car listings published by seyone.dev:
+<https://seyone.dev/data/sl-used-cars-2026-11-23.json>, described at
+<https://seyone.dev/blog/sri-lanka-used-car-prices-2026>. Collected 23 Nov 2026 from Ikman,
+CarMarket and HitAd. The author's page states no licence or reuse terms, so **the data is not
+redistributed in this repository**: it is downloaded to `data/` (git-ignored) on your Mac.
+Ask the author before sharing it further.
+
+**What is in it.** 1,853 listings, but only four models: Toyota Raize, Honda Vezel, Suzuki
+Alto, Suzuki Wagon R. Result of the import run on that file:
+
+| Model | Found | Usable |
+| --- | ---: | ---: |
+| Toyota Yaris | 0 | 0 |
+| Toyota Aqua | 0 | 0 |
+| Toyota Prius | 0 | 0 |
+| Suzuki Wagon R | 380 | 322 |
+| Honda Fit | 0 | 0 |
+| Honda Vezel | 525 | 382 |
+| Suzuki Alto | 414 | 356 |
+| Toyota Raize | 534 | 374 |
+
+So a Yaris, Aqua, Prius or Fit can be recognised and collected, and shows
+**"Price unavailable"**. A Vitz price, another generation or another country's price is never
+shown in its place. To price more models, add a dealer CSV.
+
+**Import rules** (`internal/importer`):
+
+- Only the top-level `listings` array is read; the summary tables are ignored.
+- Deduplicated by source + listing id.
+- Dropped: missing or non-positive price (this is what the source's `negotiable` status means:
+  no figure given), ads the source flags as typo/bait/dummy, rentals, parts and wanted ads,
+  instalment/deposit/down-payment prices, anything under Rs 300,000, and any price more than
+  5× above or below that model's median (an extra or missing zero).
+- A full asking price marked negotiable is kept.
+- Condition cohorts are kept apart: registered used, brand new, unregistered/new,
+  reconditioned, and "not stated" (most ads). The source's "Import" label does not say new or
+  reconditioned, so it counts as "not stated".
+
+**Estimate rules** (`internal/pricing`):
+
+- Median, and the middle 50% (25th to 75th percentile), of comparable asking prices.
+- One quantile method everywhere: linear interpolation, Hyndman & Fan type 7 (same as
+  Excel `PERCENTILE.INC` and NumPy's default).
+- Preference order: same model and year → same generation (when known) → all years of the
+  model, labelled as a broad group.
+- Fewer than 3 comparable ads: **"Insufficient price data"** with the count.
+- Condition groups are never blended. If you have not picked one, the largest group is used
+  and named on the card.
+- Every answer records the data date, `basis: "asking_price"`, the sample size and the
+  fallback used.
+
+**Dealer CSV** (second local input):
+
+```csv
+make,model,year,trim,condition,price_lkr,observed_date,source,source_id
+Toyota,Yaris,2021,G,Used,11500000,2026-12-01,My Dealer,stock-104
+```
+
+**Not used in v1, on purpose:**
+
+- *ikman.lk and riyasewana.com directly.* Both sites' terms require written permission to
+  copy or store their material (<https://ikman.lk/en/terms>, <https://riyasewana.com/terms.php>).
+  There is no scraper here. If you obtain an approved feed or export, convert it to the dealer
+  CSV format (vehicle facts, quoted price, observation date and an id only). Contacts:
+  support@ikman.lk, info@riyasewana.com.
+- *Reef API* (<https://reefapi.com/ikman-api>): a third-party paid endpoint
+  (`POST /ikman/v1/search`, cars category 392). No adapter is implemented. Read its current
+  authentication, pagination, pricing and reuse terms before adding one; keep the key in a
+  server-side environment variable and never call it automatically.
+- *terminal.lk and pricemart.lk*: reference pages for a sanity check by eye, not data inputs.
+
+## Privacy: what leaves the phone
+
+1. The photo is decoded to pixels in the browser. The original file, with its EXIF and GPS, is
+   never uploaded.
+2. The plate detector runs on the phone (ONNX Runtime Web, model served by the Mac).
+3. You review the black boxes: move, resize, add, remove, zoom. The screen always says whether
+   masking is **Automatic**, **Automatic + your edits** or **Manual**.
+4. If the detector cannot run, the app switches to manual masking and says so. It never sends
+   the original instead.
+5. Send is locked until you tick the review box. Then a new, smaller canvas is drawn with the
+   boxes painted into the pixels, read back to confirm they are black, and encoded as a fresh JPEG.
+6. The Mac re-encodes that JPEG from pixels again before storing it or showing it to the model.
+
+No plate OCR, plate ids, location or seller data exist anywhere in the app. A
+Content-Security-Policy stops the page from contacting any host but the Mac.
+
+### Plate detector
+
+- Model: `yolo-v9-t-640-license-plates-end2end.onnx` from
+  [ankandrew/open-image-models](https://github.com/ankandrew/open-image-models) (repository
+  licence: MIT). It is a YOLOv9 architecture; the original YOLOv9 code is GPL-3.0, so check
+  both before redistributing the weights. The file is downloaded by a script and not committed here.
+- Input `images`: float32 `[1,3,640,640]`, RGB, 0–1, letterboxed with grey 114.
+- Output `output0`: float32 `[N,7]` = `[batch, x1, y1, x2, y2, class, score]` in the 640×640
+  letterboxed frame. Checked against the project's own pre/post-processing code and by running it.
+- The whole photo is checked, then four overlapping quarters, to catch small background plates.
+  The score threshold is low (0.25) on purpose, and each box is grown by 20%.
+- It was trained mostly on non-Sri-Lankan plates. Always check the result yourself.
+
+## Game rules
+
+- One scoring entry per player and make/model. Scanning the same model again saves a sighting
+  but adds no model and no value.
+- Rank = number of different models. Equal counts share a rank (1, 1, 3).
+- Garage value (sum of saved asking-price estimates) is shown separately and never affects rank.
+- A car with no price still counts as a model; the garage shows how many entries have a value.
+- The estimate is stored with the sighting, so refreshing the catalogue does not rewrite scores.
+
+## Where things live
+
+| Path | Contents |
+| --- | --- |
+| `data/garage.json` | Players and sightings (local mode). `{"schemaVersion":1,"players":[],"sightings":[]}` when fresh. |
+| `data/sessions.json` | Hashes of session cookies. |
+| `data/images/` | Plate-masked photos, one per saved sighting. `pending/` holds unsaved scans for up to an hour. |
+| `data/catalogue/observations.json` | Normalised asking-price observations. |
+| `data/raw/` | The downloaded snapshot. |
+| `data/certs/` | HTTPS certificate and key for this Mac. |
+| `.env` | Optional settings and Supabase keys. |
+
+All of `data/` and `.env` are git-ignored. Back up `data/` to keep your garage.
+
+## Development
+
+```sh
+make run                       # Go server on https://localhost:8443
+npm --prefix web run dev       # Vite on http://localhost:5173, forwards /api to the Go server
+LAKHSPOT_INSECURE_HTTP=1 ./bin/lakhspot   # plain HTTP on 127.0.0.1 only, no certificate needed
+```
+
+Stack: Svelte 5 + Vite (plain JavaScript and CSS) and Go `net/http`. One Go dependency
+(`skip2/go-qrcode`, to draw the QR code on the Mac).
+
+### Docker (optional)
+
+```sh
+LAKHSPOT_PUBLIC_HOSTS="$(ipconfig getifaddr en0),$(scutil --get LocalHostName).local" docker compose up --build
+```
+
+Ollama still runs on the Mac itself. Run the certificate and model steps first.
+
+## Test status
+
+**Ran on the development Mac (17 Dec 2026):**
+
+- `go test ./...`: catalogue aliases (Vitz ≠ Yaris), import rules, quantiles and fallbacks,
+  concurrent saves and retries, restart persistence, scoring and ties, and a full API flow.
+- Real import of the real snapshot (table above).
+- A real priced cohort checked against the input JSON by an independent calculation:
+  Wagon R 2015, condition not stated: 15 ads, median Rs 60.5 lakh, middle half 59.1–62.9 lakh.
+- `npm --prefix web run build` and the frontend unit tests.
+- The full phone flow in a headless desktop browser at iPhone size against the real server
+  over HTTPS: camera open/capture/retake/stop, photo picker, the real plate detector on a real
+  photo with a visible plate, mask add/drag/zoom, upload contents, price card, save, repeat
+  scan, two players, leaderboard, detector failure → manual mode, camera denied, QR page.
+- The upload was captured and decoded: plate area is black, the rest of the car is intact,
+  no EXIF/GPS, one JPEG plus two form fields.
+
+**Used a fixture, not the real thing:**
+
+- Car recognition answers came from a stand-in for Ollama (fixed JSON replies). The request
+  format follows Ollama's `/api/chat` structured-output API but **was not run against a real
+  `gemma3:4b`**.
+- The camera in the browser test was the browser's fake camera device.
+- "Ollama unavailable" was tested by pointing the server at a closed port.
+
+**Not tested yet:**
+
+- A physical iPhone: the certificate trust steps, Safari camera permission, detector speed and
+  memory on the phone, one-handed layout on a real screen.
+- A real car on a real road, and Sri Lankan plates in particular.
+- How well `gemma3:4b` tells similar models apart. Expect mistakes; the app asks you to confirm
+  when it is unsure and lets you correct it.
+- Supabase mode against a real Supabase project.
+- The Docker image build.

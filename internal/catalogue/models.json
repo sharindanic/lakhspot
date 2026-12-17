@@ -1,0 +1,501 @@
+{
+ "schemaVersion": 1,
+ "models": [
+  {
+   "key": "toyota-yaris",
+   "make": "Toyota",
+   "model": "Yaris",
+   "aliases": [],
+   "generations": [
+    {
+     "id": "xp210",
+     "label": "XP210 hatchback",
+     "yearFrom": 2020,
+     "yearTo": null
+    }
+   ]
+  },
+  {
+   "key": "toyota-aqua",
+   "make": "Toyota",
+   "model": "Aqua",
+   "aliases": [
+    "toyota prius c"
+   ],
+   "generations": [
+    {
+     "id": "gen1",
+     "label": "1st generation (NHP10)",
+     "yearFrom": 2011,
+     "yearTo": 2021
+    },
+    {
+     "id": "gen2",
+     "label": "2nd generation (MXPK10)",
+     "yearFrom": 2021,
+     "yearTo": null
+    }
+   ]
+  },
+  {
+   "key": "toyota-prius",
+   "make": "Toyota",
+   "model": "Prius",
+   "aliases": [],
+   "generations": [
+    {
+     "id": "xw20",
+     "label": "2nd generation (XW20)",
+     "yearFrom": 2003,
+     "yearTo": 2009
+    },
+    {
+     "id": "xw30",
+     "label": "3rd generation (XW30)",
+     "yearFrom": 2009,
+     "yearTo": 2015
+    },
+    {
+     "id": "xw50",
+     "label": "4th generation (XW50)",
+     "yearFrom": 2015,
+     "yearTo": 2022
+    },
+    {
+     "id": "xw60",
+     "label": "5th generation (XW60)",
+     "yearFrom": 2023,
+     "yearTo": null
+    }
+   ]
+  },
+  {
+   "key": "toyota-vitz",
+   "make": "Toyota",
+   "model": "Vitz",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "toyota-axio",
+   "make": "Toyota",
+   "model": "Axio",
+   "aliases": [
+    "toyota corolla axio"
+   ],
+   "generations": []
+  },
+  {
+   "key": "toyota-premio",
+   "make": "Toyota",
+   "model": "Premio",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "toyota-allion",
+   "make": "Toyota",
+   "model": "Allion",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "toyota-corolla",
+   "make": "Toyota",
+   "model": "Corolla",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "toyota-raize",
+   "make": "Toyota",
+   "model": "Raize",
+   "aliases": [],
+   "generations": [
+    {
+     "id": "a200",
+     "label": "A200",
+     "yearFrom": 2019,
+     "yearTo": null
+    }
+   ]
+  },
+  {
+   "key": "toyota-c-hr",
+   "make": "Toyota",
+   "model": "C-HR",
+   "aliases": [
+    "toyota chr",
+    "toyota ch r"
+   ],
+   "generations": []
+  },
+  {
+   "key": "toyota-passo",
+   "make": "Toyota",
+   "model": "Passo",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "toyota-land-cruiser-prado",
+   "make": "Toyota",
+   "model": "Land Cruiser Prado",
+   "aliases": [
+    "toyota prado"
+   ],
+   "generations": []
+  },
+  {
+   "key": "toyota-hilux",
+   "make": "Toyota",
+   "model": "Hilux",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "toyota-kdh-hiace",
+   "make": "Toyota",
+   "model": "KDH Hiace",
+   "aliases": [
+    "toyota hiace",
+    "toyota kdh"
+   ],
+   "generations": []
+  },
+  {
+   "key": "suzuki-wagon-r",
+   "make": "Suzuki",
+   "model": "Wagon R",
+   "aliases": [
+    "suzuki wagonr",
+    "suzuki wagon r stingray",
+    "suzuki wagon r fx",
+    "suzuki wagon r fz"
+   ],
+   "generations": [
+    {
+     "id": "mh23",
+     "label": "4th generation (MH23S)",
+     "yearFrom": 2008,
+     "yearTo": 2012
+    },
+    {
+     "id": "mh34",
+     "label": "5th generation (MH34S/MH44S)",
+     "yearFrom": 2012,
+     "yearTo": 2017
+    },
+    {
+     "id": "mh55",
+     "label": "6th generation (MH35S/MH55S)",
+     "yearFrom": 2017,
+     "yearTo": null
+    }
+   ]
+  },
+  {
+   "key": "suzuki-alto",
+   "make": "Suzuki",
+   "model": "Alto",
+   "aliases": [
+    "suzuki alto k10",
+    "suzuki alto 800",
+    "maruti suzuki alto"
+   ],
+   "generations": []
+  },
+  {
+   "key": "suzuki-swift",
+   "make": "Suzuki",
+   "model": "Swift",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "suzuki-every",
+   "make": "Suzuki",
+   "model": "Every",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "suzuki-spacia",
+   "make": "Suzuki",
+   "model": "Spacia",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "suzuki-hustler",
+   "make": "Suzuki",
+   "model": "Hustler",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "suzuki-celerio",
+   "make": "Suzuki",
+   "model": "Celerio",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "suzuki-maruti-800",
+   "make": "Suzuki",
+   "model": "Maruti 800",
+   "aliases": [
+    "maruti 800",
+    "suzuki maruti"
+   ],
+   "generations": []
+  },
+  {
+   "key": "honda-fit",
+   "make": "Honda",
+   "model": "Fit",
+   "aliases": [
+    "honda fit hybrid",
+    "honda jazz"
+   ],
+   "generations": [
+    {
+     "id": "gd",
+     "label": "1st generation (GD)",
+     "yearFrom": 2001,
+     "yearTo": 2008
+    },
+    {
+     "id": "ge",
+     "label": "2nd generation (GE/GP1)",
+     "yearFrom": 2007,
+     "yearTo": 2014
+    },
+    {
+     "id": "gk",
+     "label": "3rd generation (GK/GP5)",
+     "yearFrom": 2013,
+     "yearTo": 2020
+    },
+    {
+     "id": "gr",
+     "label": "4th generation (GR)",
+     "yearFrom": 2020,
+     "yearTo": null
+    }
+   ]
+  },
+  {
+   "key": "honda-vezel",
+   "make": "Honda",
+   "model": "Vezel",
+   "aliases": [
+    "honda hr v",
+    "honda hrv"
+   ],
+   "generations": [
+    {
+     "id": "ru",
+     "label": "1st generation (RU)",
+     "yearFrom": 2013,
+     "yearTo": 2021
+    },
+    {
+     "id": "rv",
+     "label": "2nd generation (RV)",
+     "yearFrom": 2021,
+     "yearTo": null
+    }
+   ]
+  },
+  {
+   "key": "honda-civic",
+   "make": "Honda",
+   "model": "Civic",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "honda-grace",
+   "make": "Honda",
+   "model": "Grace",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "honda-cr-v",
+   "make": "Honda",
+   "model": "CR-V",
+   "aliases": [
+    "honda crv"
+   ],
+   "generations": []
+  },
+  {
+   "key": "honda-insight",
+   "make": "Honda",
+   "model": "Insight",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "honda-n-wgn",
+   "make": "Honda",
+   "model": "N-WGN",
+   "aliases": [
+    "honda nwgn"
+   ],
+   "generations": []
+  },
+  {
+   "key": "nissan-leaf",
+   "make": "Nissan",
+   "model": "Leaf",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "nissan-march",
+   "make": "Nissan",
+   "model": "March",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "nissan-x-trail",
+   "make": "Nissan",
+   "model": "X-Trail",
+   "aliases": [
+    "nissan xtrail"
+   ],
+   "generations": []
+  },
+  {
+   "key": "nissan-sunny",
+   "make": "Nissan",
+   "model": "Sunny",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "nissan-dayz",
+   "make": "Nissan",
+   "model": "Dayz",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "mitsubishi-montero",
+   "make": "Mitsubishi",
+   "model": "Montero",
+   "aliases": [
+    "mitsubishi pajero"
+   ],
+   "generations": []
+  },
+  {
+   "key": "mitsubishi-lancer",
+   "make": "Mitsubishi",
+   "model": "Lancer",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "mitsubishi-outlander",
+   "make": "Mitsubishi",
+   "model": "Outlander",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "daihatsu-mira",
+   "make": "Daihatsu",
+   "model": "Mira",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "perodua-axia",
+   "make": "Perodua",
+   "model": "Axia",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "perodua-bezza",
+   "make": "Perodua",
+   "model": "Bezza",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "micro-panda",
+   "make": "Micro",
+   "model": "Panda",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "tata-nano",
+   "make": "Tata",
+   "model": "Nano",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "kia-sportage",
+   "make": "Kia",
+   "model": "Sportage",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "kia-picanto",
+   "make": "Kia",
+   "model": "Picanto",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "hyundai-tucson",
+   "make": "Hyundai",
+   "model": "Tucson",
+   "aliases": [],
+   "generations": []
+  },
+  {
+   "key": "mazda-3",
+   "make": "Mazda",
+   "model": "3",
+   "aliases": [
+    "mazda axela",
+    "mazda3"
+   ],
+   "generations": []
+  },
+  {
+   "key": "bmw-3-series",
+   "make": "BMW",
+   "model": "3 Series",
+   "aliases": [
+    "bmw 320i",
+    "bmw 318i",
+    "bmw 320d"
+   ],
+   "generations": []
+  },
+  {
+   "key": "mercedes-benz-c-class",
+   "make": "Mercedes-Benz",
+   "model": "C-Class",
+   "aliases": [
+    "mercedes c class",
+    "mercedes benz c class",
+    "benz c class",
+    "mercedes c200",
+    "mercedes c180"
+   ],
+   "generations": []
+  }
+ ]
+}
