@@ -205,6 +205,19 @@ Content-Security-Policy stops the page from contacting any host but the Mac.
   The score threshold is low (0.25) on purpose, and each box is grown by 20%.
 - It was trained mostly on non-Sri-Lankan plates. Always check the result yourself.
 
+## Look and sound
+
+- **Sunset theme** (default): dark purple with a pink-to-gold glow, built from CSS gradients
+  only. **Classic** (plain black and white, hard edges) is one tap away in the **Me** tab.
+- **Sounds and music** are original and generated in the browser with Web Audio
+  (`web/src/lib/sound.js`): a sound for each kind of tap, a shutter, a price reveal, a save
+  chime, a badge chime, and a looping four-chord synth track. There are no audio files and
+  nothing is taken from any game or console.
+- Audio starts after the first tap (browsers require that), stops when the page is in the
+  background, and can be switched off with **Sound on/off** in the header or separately in **Me**.
+- The audio has not been listened to on a real phone yet; only "it runs without errors" was
+  checked in a headless browser.
+
 ## Game rules
 
 - One scoring entry per player and make/model. Scanning the same model again saves a sighting

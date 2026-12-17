@@ -82,7 +82,7 @@
 
 <style>
   .totals { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
-  .totals > div { border: 2px solid var(--white); padding: 12px 14px; }
+  .totals > div { border: 2px solid var(--edge); padding: 12px 14px; }
   .big { display: block; font-size: 40px; font-weight: 800; line-height: 1.05; }
   .cars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .cars li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; border: 2px solid var(--line); }

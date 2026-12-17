@@ -1,5 +1,6 @@
-/* LakhSpot: black, grey and white only. Hard edges, big type, big targets.
-   Status is always written in words; nothing relies on colour. */
+/* LakhSpot. Base ("classic") theme: black, grey and white, hard edges, big
+   type, big targets. The default "sunset" theme at the end of this file
+   recolours it. Status is always written in words; nothing relies on colour. */
 :root {
   --black: #000;
   --ink: #0d0d0d;
@@ -8,6 +9,7 @@
   --mute: #a3a3a3;
   --soft: #d6d6d6;
   --white: #fff;
+  --edge: #fff;
   --tap: 58px;
   --nav: 68px;
   --pad: 18px;
@@ -131,7 +133,7 @@ select {
 }
 
 .panel { border: 2px solid var(--line); background: var(--ink); padding: 16px; }
-.panel.strong { border-color: var(--white); }
+.panel.strong { border-color: var(--edge); }
 
 /* A status line: a tag in words, then the detail. */
 .status { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
@@ -149,7 +151,7 @@ select {
 .tag.fill { background: var(--white); color: var(--black); }
 .tag.dim { border-color: var(--mute); color: var(--mute); }
 
-.alert { border: 2px solid var(--white); padding: 14px; font-weight: 600; }
+.alert { border: 2px solid var(--edge); padding: 14px; font-weight: 600; }
 .alert b { display: block; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; margin-bottom: 4px; }
 
 /* Bottom action area and tab bar sit in thumb reach. */
@@ -196,4 +198,82 @@ select {
 @media (prefers-reduced-motion: no-preference) {
   .pulse { animation: pulse 1.2s steps(2, jump-none) infinite; }
   @keyframes pulse { 50% { opacity: 0.35; } }
+}
+
+/* ---- Sunset theme (default): night-drive purple with a pink-to-gold glow.
+   Original artwork made of CSS gradients only. Status is still written in
+   words, and text stays white on dark for contrast. "Classic" in the Me tab
+   switches back to plain black and white. ---- */
+:root[data-theme='sunset'] {
+  --black: #14072a;
+  --ink: #1d0b38;
+  --panel: #26104a;
+  --line: #5a2f86;
+  --mute: #c9b4e6;
+  --soft: #ecdcff;
+  --edge: #ff5fa8;
+  --hot: #ff3d9a;
+  --gold: #ffc24a;
+  --teal: #3de0d0;
+  --grad: linear-gradient(100deg, #ff3d9a 0%, #ff7a4d 55%, #ffc24a 100%);
+}
+[data-theme='sunset'] body {
+  background:
+    radial-gradient(120% 60% at 50% 108%, rgba(255, 122, 77, 0.42) 0%, rgba(255, 61, 154, 0.22) 38%, transparent 70%),
+    linear-gradient(180deg, #0d0420 0%, #1a0838 45%, #3a0f52 100%) fixed;
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+[data-theme='sunset'] h1 {
+  font-style: italic;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #fff 30%, #ffd9a8 62%, #ff8fc4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(255, 61, 154, 0.55));
+  padding-right: 0.12em;
+}
+[data-theme='sunset'] h2 { color: var(--teal); }
+[data-theme='sunset'] .lane { background: var(--grad); height: 3px; opacity: 1; box-shadow: 0 0 14px rgba(255, 61, 154, 0.7); }
+[data-theme='sunset'] .btn {
+  border-radius: 12px;
+  border-color: var(--edge);
+  background: rgba(20, 7, 42, 0.72);
+  font-style: italic;
+  transition: transform 0.08s, box-shadow 0.15s;
+}
+[data-theme='sunset'] .btn.primary {
+  background: var(--grad);
+  color: #1a0626;
+  border-color: transparent;
+  box-shadow: 0 6px 22px rgba(255, 61, 154, 0.45);
+}
+[data-theme='sunset'] .btn.quiet { border-color: var(--line); }
+[data-theme='sunset'] .btn.left { font-style: normal; }
+[data-theme='sunset'] .btn:disabled { background: var(--panel); border-color: var(--line); color: #8f7aa8; box-shadow: none; }
+[data-theme='sunset'] .btn:active:not(:disabled) { transform: scale(0.97); }
+[data-theme='sunset'] .btn:focus-visible, [data-theme='sunset'] input:focus-visible, [data-theme='sunset'] select:focus-visible { outline-color: var(--gold); }
+[data-theme='sunset'] input[type='text'], [data-theme='sunset'] input[type='email'], [data-theme='sunset'] input[type='password'], [data-theme='sunset'] input[type='search'], [data-theme='sunset'] select { border-radius: 12px; }
+[data-theme='sunset'] .panel, [data-theme='sunset'] .alert { border-radius: 14px; background: rgba(29, 11, 56, 0.8); }
+[data-theme='sunset'] .tag { border-radius: 6px; border-color: var(--edge); }
+[data-theme='sunset'] .tag.fill { background: var(--grad); color: #1a0626; border-color: transparent; }
+[data-theme='sunset'] .tag.dim { border-color: var(--line); color: var(--mute); }
+[data-theme='sunset'] .nav { background: rgba(13, 4, 32, 0.92); border-top: 2px solid var(--edge); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+[data-theme='sunset'] .nav button { background: transparent; border-right-color: transparent; font-style: italic; }
+[data-theme='sunset'] .nav button[aria-current='page'] { background: var(--grad); color: #1a0626; }
+[data-theme='sunset'] .wordmark { font-style: italic; transform: skewX(-6deg); }
+[data-theme='sunset'] .wordmark i { background: var(--grad); color: #1a0626; border-radius: 6px 0 0 6px; }
+[data-theme='sunset'] .wordmark b { border-color: var(--edge); border-radius: 0 6px 6px 0; }
+[data-theme='sunset'] .num { text-shadow: 0 0 18px rgba(255, 122, 77, 0.35); }
+[data-theme='sunset'] .card, [data-theme='sunset'] .shot, [data-theme='sunset'] .finder, [data-theme='sunset'] .totals > div, [data-theme='sunset'] .confirm, [data-theme='sunset'] .cars li, [data-theme='sunset'] .board li { border-radius: 14px; overflow: hidden; }
+[data-theme='sunset'] .card { background: rgba(29, 11, 56, 0.78); box-shadow: 0 0 34px rgba(255, 61, 154, 0.22); }
+[data-theme='sunset'] .price .num { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 0 16px rgba(255, 122, 77, 0.45)); }
+
+.sound-toggle { appearance: none; border: 2px solid var(--line); border-radius: 999px; background: transparent; color: var(--soft); font: inherit; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 10px; min-height: 34px; cursor: pointer; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
 }

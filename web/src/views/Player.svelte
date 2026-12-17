@@ -2,8 +2,16 @@
   import { onMount, untrack } from 'svelte';
   import { api } from '../lib/api.js';
   import { day } from '../lib/format.js';
+  import { prefs, setPref, play } from '../lib/sound.js';
 
-  let { me, catalogue, onChange } = $props();
+  let { me, catalogue, onChange, music = $bindable(), sfx = $bindable() } = $props();
+  let theme = $state(prefs.theme);
+  const pick = (k, v) => {
+    setPref(k, v);
+    if (k === 'theme') theme = v;
+    if (k === 'music') music = v;
+    if (k === 'sfx') { sfx = v; if (v) play('confirm'); }
+  };
   let nickname = $state(untrack(() => me.player.nickname));
   let saved = $state('');
   let error = $state('');
@@ -45,6 +53,30 @@
   {#if saved}<p role="status">{saved}</p>{/if}
   {#if error}<div class="alert" role="alert"><b>Not saved</b>{error}</div>{/if}
 </form>
+
+<div class="lane"></div>
+<h2>Look and sound</h2>
+<div class="stack">
+  <div class="field"><span>Theme</span>
+    <div class="choice">
+      <button class="btn" class:primary={theme === 'sunset'} aria-pressed={theme === 'sunset'} onclick={() => pick('theme', 'sunset')}>Sunset</button>
+      <button class="btn" class:primary={theme === 'classic'} aria-pressed={theme === 'classic'} onclick={() => pick('theme', 'classic')}>Classic</button>
+    </div>
+  </div>
+  <div class="field"><span>Music</span>
+    <div class="choice">
+      <button class="btn" class:primary={music} aria-pressed={music} onclick={() => pick('music', true)}>On</button>
+      <button class="btn" class:primary={!music} aria-pressed={!music} onclick={() => pick('music', false)}>Off</button>
+    </div>
+  </div>
+  <div class="field"><span>Button sounds</span>
+    <div class="choice">
+      <button class="btn" class:primary={sfx} aria-pressed={sfx} onclick={() => pick('sfx', true)}>On</button>
+      <button class="btn" class:primary={!sfx} aria-pressed={!sfx} onclick={() => pick('sfx', false)}>Off</button>
+    </div>
+  </div>
+  <p class="small mute">Music and sounds are made inside the app (no files). On an iPhone they follow the ring/silent switch.</p>
+</div>
 
 <div class="lane"></div>
 <h2>System</h2>

@@ -4,6 +4,7 @@
   import { flatten, verifyMasked, toJpeg, wipe } from '../lib/mask.js';
   import { detectPlates } from '../lib/plates.js';
   import { requestId } from '../lib/format.js';
+  import { play } from '../lib/sound.js';
   import MaskEditor from './MaskEditor.svelte';
   import ModelPicker from './ModelPicker.svelte';
   import PriceCard from './PriceCard.svelte';
@@ -85,6 +86,7 @@
     stopCamera();
     original = c;
     stage = 'preview';
+    play('shutter');
   }
 
   async function pickPhoto(e) {
@@ -159,6 +161,7 @@
       if (sentUrl) URL.revokeObjectURL(sentUrl);
       sentUrl = URL.createObjectURL(blob);
       scan = res;
+      play(res.recognition.status === 'identified' || res.recognition.status === 'ambiguous' ? 'reveal' : 'error');
       const r = res.recognition;
       // The recogniser can be wrong and still sound sure, so the player
       // always confirms the model before any price is shown.
@@ -208,6 +211,7 @@
         trim: choice.trim,
       });
       stage = 'saved';
+      play(saved.newBadges?.length ? 'badge' : 'success');
     } catch (e) {
       error = e.message;
     } finally {
@@ -274,7 +278,7 @@
     <p class="hint">Fit the whole car inside the corners</p>
   </div>
   <div class="actions">
-    <button class="btn primary tall" onclick={capture}>Capture</button>
+    <button class="btn primary tall" data-sound="none" onclick={capture}>Capture</button>
     <button class="btn quiet" onclick={() => { stopCamera(); stage = 'start'; }}>Cancel</button>
   </div>
 
@@ -380,7 +384,7 @@
   <PriceCard {model} bind:choice bind:estimate {badge} />
   {#if error}<div class="alert" role="alert"><b>Not saved</b>{error}</div>{/if}
   <div class="actions">
-    <button class="btn primary tall" disabled={saving || !estimate} onclick={save}>{saving ? 'Saving…' : 'Save to garage'}</button>
+    <button class="btn primary tall" data-sound="tap" disabled={saving || !estimate} onclick={save}>{saving ? 'Saving…' : 'Save to garage'}</button>
     <div class="actions two">
       <button class="btn" onclick={reset}>Scan again</button>
       <button class="btn quiet" onclick={() => (stage = 'pick')}>Wrong car?</button>
@@ -390,7 +394,7 @@
 {:else if stage === 'saved'}
   {@const g = saved.garage}
   <div class="shot small-shot"><img src={sentUrl} alt="The masked photo kept in your garage" /></div>
-  <h1>{saved.newModel ? 'New model in the garage' : 'Seen it before'}</h1>
+  <h1 class="rise">{saved.newModel ? 'New model in the garage' : 'Seen it before'}</h1>
   <p>
     {#if saved.newModel}
       {model.make} {model.model} is model number <b class="num">{g.uniqueModels}</b> in your garage.
@@ -413,7 +417,7 @@
 
 <style>
   .tall { min-height: 76px; font-size: 19px; }
-  .finder { position: relative; background: var(--panel); border: 2px solid var(--white); line-height: 0; }
+  .finder { position: relative; background: var(--panel); border: 2px solid var(--edge); line-height: 0; }
   video { width: 100%; max-height: 62dvh; object-fit: contain; background: #000; display: block; }
   .corners i { position: absolute; width: 34px; height: 34px; border: 4px solid #fff; }
   .corners i:nth-child(1) { left: 6%; top: 12%; border-right: 0; border-bottom: 0; }
@@ -421,12 +425,12 @@
   .corners i:nth-child(3) { left: 6%; bottom: 14%; border-right: 0; border-top: 0; }
   .corners i:nth-child(4) { right: 6%; bottom: 14%; border-left: 0; border-top: 0; }
   .hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.3; text-shadow: 0 0 6px #000, 0 0 2px #000; }
-  .shot { border: 2px solid var(--white); line-height: 0; background: var(--panel); }
+  .shot { border: 2px solid var(--edge); line-height: 0; background: var(--panel); }
   .shot canvas, .shot img { width: 100%; height: auto; max-height: 56dvh; object-fit: contain; display: block; }
   .small-shot { border-color: var(--line); }
-  .unlocked { border: 2px solid var(--white); padding: 10px; }
+  .unlocked { border: 2px solid var(--edge); padding: 10px; }
   .small-shot img { max-height: 26dvh; }
-  .confirm { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; border: 2px solid var(--white); padding: 12px; font-weight: 700; cursor: pointer; }
+  .confirm { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; border: 2px solid var(--edge); padding: 12px; font-weight: 700; cursor: pointer; }
   .confirm input { appearance: none; width: 36px; height: 36px; margin: 0; border: 3px solid var(--white); border-radius: 0; background: var(--black); display: grid; place-content: center; }
   .confirm input:checked { background: var(--white); }
   .confirm input:checked::after { content: ''; width: 18px; height: 9px; border-left: 5px solid #000; border-bottom: 5px solid #000; transform: translateY(-2px) rotate(-45deg); }

@@ -36,7 +36,7 @@
   const genLabel = (g) => `${g.label}, ${g.yearFrom}–${g.yearTo ?? 'now'}`;
 </script>
 
-<article class="card" aria-busy={loading}>
+<article class="card rise" aria-busy={loading}>
   <header>
     <h2>{model.make}</h2>
     <h1>{model.model}</h1>
@@ -122,8 +122,10 @@
 </article>
 
 <style>
-  .card { border: 2px solid var(--white); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .card { border: 2px solid var(--edge); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
   header { display: flex; flex-direction: column; gap: 6px; }
+  header .status { flex-wrap: wrap; }
+  header .status .small { flex: 1 1 180px; }
   .price { font-size: 22px; font-weight: 800; line-height: 1; margin: 6px 0 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .price .num { font-size: clamp(56px, 19vw, 84px); font-weight: 800; letter-spacing: -0.05em; }
   .rs, .unit { text-transform: uppercase; letter-spacing: 0.06em; }

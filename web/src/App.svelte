@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api } from './lib/api.js';
+  import { prefs, setPref } from './lib/sound.js';
   import Scan from './views/Scan.svelte';
   import Garage from './views/Garage.svelte';
   import Board from './views/Board.svelte';
@@ -27,6 +28,15 @@
   let me = $state(null);
   let catalogue = $state(null);
   let error = $state('');
+  let music = $state(prefs.music);
+  let sfx = $state(prefs.sfx);
+  const soundOn = $derived(music || sfx);
+  function toggleSound() {
+    const on = !soundOn;
+    setPref('sfx', on);
+    setPref('music', on);
+    music = sfx = on;
+  }
 
   const models = $derived(new Map((catalogue?.models ?? []).map((m) => [m.key, m])));
 
@@ -68,7 +78,10 @@
   <main class="shell" class:wide={tab === 'invite' && isDesk}>
     <header class="brand">
       <span class="wordmark"><i>Lakh</i><b>Spot</b></span>
-      <span class="small mute">{me.player.nickname}</span>
+      <span class="row">
+        <span class="small mute">{me.player.nickname}</span>
+        <button class="sound-toggle" data-sound="none" aria-pressed={soundOn} onclick={toggleSound}>Sound {soundOn ? 'on' : 'off'}</button>
+      </span>
     </header>
     {#if tab === 'scan'}
       <Scan {catalogue} {models} {go} />
@@ -79,7 +92,7 @@
     {:else if tab === 'invite'}
       <Invite />
     {:else}
-      <Player {me} {catalogue} onChange={(m) => (me = m)} />
+      <Player {me} {catalogue} onChange={(m) => (me = m)} bind:music bind:sfx />
     {/if}
   </main>
   <nav class="nav" aria-label="Sections">

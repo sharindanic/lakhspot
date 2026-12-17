@@ -117,7 +117,7 @@
 <p class="small mute">Drag a black box to move it. Drag its white corner to resize. Zoom in to check small plates in the background.</p>
 
 <style>
-  .frame { overflow: auto; max-height: 52dvh; border: 2px solid var(--white); background: var(--panel); -webkit-overflow-scrolling: touch; }
+  .frame { overflow: auto; max-height: 52dvh; border: 2px solid var(--edge); background: var(--panel); -webkit-overflow-scrolling: touch; }
   .inner { position: relative; line-height: 0; }
   canvas { width: 100%; height: auto; display: block; }
   .mask { position: absolute; background: #000; outline: 2px solid #fff; outline-offset: -1px; touch-action: none; cursor: move; }
