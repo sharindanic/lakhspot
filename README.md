@@ -248,12 +248,15 @@ Ollama still runs on the Mac itself. Run the certificate and model steps first.
   scan, two players, leaderboard, detector failure → manual mode, camera denied, QR page.
 - The upload was captured and decoded: plate area is black, the rest of the car is intact,
   no EXIF/GPS, one JPEG plus two form fields.
+- Real `gemma3:4b` through the real server on two masked test photos: the pipeline works
+  (4 to 9 seconds per scan, valid structured answers), but **both answers were wrong and
+  overconfident**: a Toyota Aqua was called a Yaris (95%), a Wagon R Stingray a Hustler (95%).
+  Treat the recogniser's answer as a suggestion and use **Wrong car?** to correct it. A larger
+  model can be tried with `OLLAMA_MODEL` in `.env` (for example `gemma3:12b`).
 
 **Used a fixture, not the real thing:**
 
-- Car recognition answers came from a stand-in for Ollama (fixed JSON replies). The request
-  format follows Ollama's `/api/chat` structured-output API but **was not run against a real
-  `gemma3:4b`**.
+- In the browser flow, car recognition answers came from a stand-in for Ollama (fixed JSON replies).
 - The camera in the browser test was the browser's fake camera device.
 - "Ollama unavailable" was tested by pointing the server at a closed port.
 
@@ -262,7 +265,5 @@ Ollama still runs on the Mac itself. Run the certificate and model steps first.
 - A physical iPhone: the certificate trust steps, Safari camera permission, detector speed and
   memory on the phone, one-handed layout on a real screen.
 - A real car on a real road, and Sri Lankan plates in particular.
-- How well `gemma3:4b` tells similar models apart. Expect mistakes; the app asks you to confirm
-  when it is unsure and lets you correct it.
 - Supabase mode against a real Supabase project.
 - The Docker image build.
