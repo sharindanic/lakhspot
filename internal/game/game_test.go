@@ -97,3 +97,16 @@ func TestRarityPointsAndBadges(t *testing.T) {
 		t.Fatalf("rows: %+v", rows)
 	}
 }
+
+func TestUnpricedEntryTakesFirstLaterPrice(t *testing.T) {
+	all := []store.Sighting{
+		s("1", "a", "toyota-yaris", "1", unpriced),
+		s("2", "a", "toyota-yaris", "2", priced),
+		s("3", "a", "toyota-yaris", "3", repriced), // a value is never replaced
+	}
+	g := BuildGarage("a", all)
+	e := g.Entries[0]
+	if g.UniqueModels != 1 || g.PricedEntries != 1 || g.GarageValueLkr != 7_000_000 || e.Scoring.ID != "1" || e.Valued == nil || e.Valued.ID != "2" {
+		t.Fatalf("garage: %+v", g)
+	}
+}

@@ -395,7 +395,7 @@
     {#if saved.newModel}
       {model.make} {model.model} is model number <b class="num">{g.uniqueModels}</b> in your garage.
     {:else}
-      You already had the {model.make} {model.model}. This sighting is saved, and your score and garage value stay the same.
+      You already had the {model.make} {model.model}. This sighting is saved and your score stays the same. Garage value only changes if the car had no price before.
     {/if}
   </p>
   <div class="status"><span class="tag fill">{plural(g.uniqueModels, 'model')}</span><span>{g.pricedEntries} of {g.uniqueModels} with a known value. {plural(g.spotPoints, 'spot point')}.</span></div>

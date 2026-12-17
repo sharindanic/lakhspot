@@ -2,7 +2,9 @@
 //
 // Scoring rule: one entry per player and canonical make/model. The first
 // sighting of a model is the scoring one; later sightings of the same model
-// are kept but add neither a model count nor garage value. Plate text plays
+// are kept but add no model count, and no garage value either, with one
+// exception: a model collected with no price takes its value from the first
+// later sighting that has one. Plate text plays
 // no part: it is never read, stored or compared.
 package game
 
@@ -19,8 +21,12 @@ type Entry struct {
 	Scoring   store.Sighting   `json:"scoring"`
 	Sightings []store.Sighting `json:"sightings"`
 	ValueLkr  *int64           `json:"valueLkr"` // nil when the model had no usable price
-	Rarity    string           `json:"rarity"`
-	Points    int              `json:"points"`
+	// Valued is the sighting whose saved estimate supplies ValueLkr: the
+	// scoring one when it had a price, otherwise the first later sighting of
+	// the same model that did. A value, once set, is never replaced.
+	Valued *store.Sighting `json:"valued"`
+	Rarity string          `json:"rarity"`
+	Points int             `json:"points"`
 }
 
 type Garage struct {
@@ -68,10 +74,21 @@ func BuildGarage(playerID string, sightings []store.Sighting) Garage {
 		i, ok := idx[s.ModelKey]
 		if !ok {
 			idx[s.ModelKey] = len(g.Entries)
-			g.Entries = append(g.Entries, Entry{ModelKey: s.ModelKey, Scoring: s, Sightings: []store.Sighting{s}, ValueLkr: value(s)})
+			e := Entry{ModelKey: s.ModelKey, Scoring: s, Sightings: []store.Sighting{s}, ValueLkr: value(s)}
+			if e.ValueLkr != nil {
+				v := s
+				e.Valued = &v
+			}
+			g.Entries = append(g.Entries, e)
 			continue
 		}
 		g.Entries[i].Sightings = append(g.Entries[i].Sightings, s)
+		if g.Entries[i].ValueLkr == nil {
+			if v := value(s); v != nil {
+				sv := s
+				g.Entries[i].ValueLkr, g.Entries[i].Valued = v, &sv
+			}
+		}
 	}
 	g.SightingCount = len(mine)
 	g.UniqueModels = len(g.Entries)

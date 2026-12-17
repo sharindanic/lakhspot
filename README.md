@@ -208,7 +208,8 @@ Content-Security-Policy stops the page from contacting any host but the Mac.
 ## Game rules
 
 - One scoring entry per player and make/model. Scanning the same model again saves a sighting
-  but adds no model and no value.
+  but adds no model and no value. One exception: a car collected with no price takes its value
+  from the first later sighting of that model that has one; after that it never changes.
 - Rank = number of different models. Equal counts share a rank (1, 1, 3).
 - Garage value (sum of saved asking-price estimates) is shown separately and never affects rank.
 - A car with no price still counts as a model; the garage shows how many entries have a value.

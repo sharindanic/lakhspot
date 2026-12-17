@@ -36,7 +36,7 @@
   </div>
   <p class="small mute">
     {garage.pricedEntries} of {garage.uniqueModels} {garage.uniqueModels === 1 ? 'entry has' : 'entries have'} a known value.
-    {garage.sightingCount} {garage.sightingCount === 1 ? 'sighting' : 'sightings'} in total. Values are the asking-price estimates saved at scan time.
+    {garage.sightingCount} {garage.sightingCount === 1 ? 'sighting' : 'sightings'} in total. Values are the asking-price estimates saved at scan time. A car saved with no price takes it from your next scan of that model.
   </p>
   <div class="status"><span class="tag fill">{garage.spotPoints} spot {garage.spotPoints === 1 ? 'point' : 'points'}</span><span class="small">Common 1, uncommon 2, rare 3, exotic 5. Points and badges are extras: rank is by models.</span></div>
   <details class="badges">
@@ -57,14 +57,15 @@
   {/if}
   <ul class="cars">
     {#each [...garage.entries].reverse() as e (e.modelKey)}
-      {@const est = e.scoring.estimate}
+      {@const from = e.valued ?? e.scoring}
+      {@const est = from.estimate}
       <li>
         <img src={'/api/images/' + e.scoring.image} alt="Your plate-masked photo of the {name(e.modelKey)}" loading="lazy" />
         <div class="info">
           <b>{name(e.modelKey)}</b>
           <span class="tag" class:fill={e.rarity === 'rare' || e.rarity === 'exotic'} class:dim={e.rarity === 'common'}>{rarityLabel(e.rarity)} · {e.points} pt</span>
           <span class="small mute">
-            {e.scoring.year ?? 'Year not given'}{e.sightings.length > 1 ? ` · seen ${e.sightings.length} times` : ''}
+            {from.year ?? 'Year not given'}{e.sightings.length > 1 ? ` · seen ${e.sightings.length} times` : ''}
           </span>
           {#if e.valueLkr != null}
             <span><span class="num price">Rs {lakh(e.valueLkr)}</span> lakh
