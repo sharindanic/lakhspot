@@ -1,0 +1,17 @@
+{
+  "name": "LakhSpot",
+  "short_name": "LakhSpot",
+  "description": "Spot a car, see its Sri Lankan asking price, fill your garage.",
+  "id": "/",
+  "start_url": "/#scan",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12062b",
+  "theme_color": "#12062b",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

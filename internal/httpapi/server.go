@@ -809,6 +809,8 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
 	case ".onnx":
 		w.Header().Set("Content-Type", "application/octet-stream")
+	case ".webmanifest":
+		w.Header().Set("Content-Type", "application/manifest+json")
 	}
 	if strings.HasPrefix(clean, "/assets/") {
 		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")

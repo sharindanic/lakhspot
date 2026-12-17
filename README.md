@@ -218,6 +218,21 @@ Content-Security-Policy stops the page from contacting any host but the Mac.
 - The audio has not been listened to on a real phone yet; only "it runs without errors" was
   checked in a headless browser.
 
+## Install on the phone (PWA)
+
+LakhSpot is a Progressive Web App: it can sit on the home screen and open full-screen like an
+app, with no App Store.
+
+1. Open the trusted HTTPS address in **Safari** (after the certificate steps above).
+2. Tap **Share** → **Add to Home Screen** → **Add**. (Android Chrome: menu → **Install app**.)
+3. Open LakhSpot from the new icon.
+
+A service worker (`web/public/sw.js`) keeps the app shell, the plate detector and its model on
+the phone so it opens fast. It never stores `/api/` data. Scanning, prices, the garage and
+login still need the Mac (and Supabase) to be reachable; with no connection the app opens and
+says "Not connected". Checked in a headless desktop browser only (manifest and icons served,
+worker active, shell opens offline). Installing on a real iPhone has not been tried.
+
 ## Game rules
 
 - One scoring entry per player and make/model. Scanning the same model again saves a sighting
