@@ -253,6 +253,9 @@ Ollama still runs on the Mac itself. Run the certificate and model steps first.
   overconfident**: a Toyota Aqua was called a Yaris (95%), a Wagon R Stingray a Hustler (95%).
   Treat the recogniser's answer as a suggestion and use **Wrong car?** to correct it. A larger
   model can be tried with `OLLAMA_MODEL` in `.env` (for example `gemma3:12b`).
+- Supabase mode against a real Supabase project, through the API with curl (not the phone
+  screens): sign-up, log out, wrong password refused, log in, scan, save, a repeated save
+  request not counted twice, garage and leaderboard read back from Supabase.
 
 **Used a fixture, not the real thing:**
 
@@ -265,5 +268,4 @@ Ollama still runs on the Mac itself. Run the certificate and model steps first.
 - A physical iPhone: the certificate trust steps, Safari camera permission, detector speed and
   memory on the phone, one-handed layout on a real screen.
 - A real car on a real road, and Sri Lankan plates in particular.
-- Supabase mode against a real Supabase project.
 - The Docker image build.
