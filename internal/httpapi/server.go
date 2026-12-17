@@ -656,13 +656,35 @@ func (s *Server) handleSave(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) saved(w http.ResponseWriter, playerID string, sg store.Sighting, created bool, all []store.Sighting) {
 	g := game.BuildGarage(playerID, all)
+	game.Decorate(&g, s.look)
+	// Badges this save unlocked: compare with the garage without this sighting.
+	var rest []store.Sighting
+	for _, x := range all {
+		if x.ID != sg.ID {
+			rest = append(rest, x)
+		}
+	}
+	prev := game.BuildGarage(playerID, rest)
+	game.Decorate(&prev, s.look)
+	newBadges := []game.Badge{}
+	if created {
+		newBadges = game.NewBadges(prev, g)
+	}
 	newModel := false
 	for _, e := range g.Entries {
 		if e.Scoring.ID == sg.ID {
 			newModel = true
 		}
 	}
-	writeJSON(w, 200, map[string]any{"sighting": sg, "created": created, "newModel": newModel, "garage": g})
+	writeJSON(w, 200, map[string]any{"sighting": sg, "created": created, "newModel": newModel, "newBadges": newBadges, "garage": g})
+}
+
+// look tells the game a model's make and rarity tier.
+func (s *Server) look(key string) game.Info {
+	if m := s.cat.Get(key); m != nil {
+		return game.Info{Make: m.Make, Rarity: m.Rarity}
+	}
+	return game.Info{}
 }
 
 func (s *Server) handleGarage(w http.ResponseWriter, r *http.Request) {
@@ -675,7 +697,9 @@ func (s *Server) handleGarage(w http.ResponseWriter, r *http.Request) {
 		fail(w, 503, "The garage store is not reachable right now.")
 		return
 	}
-	writeJSON(w, 200, game.BuildGarage(p.ID, sightings))
+	g := game.BuildGarage(p.ID, sightings)
+	game.Decorate(&g, s.look)
+	writeJSON(w, 200, g)
 }
 
 func (s *Server) handleLeaderboard(w http.ResponseWriter, r *http.Request) {
@@ -688,7 +712,7 @@ func (s *Server) handleLeaderboard(w http.ResponseWriter, r *http.Request) {
 		fail(w, 503, "The garage store is not reachable right now.")
 		return
 	}
-	writeJSON(w, 200, map[string]any{"rows": game.Leaderboard(players, sightings, p.ID)})
+	writeJSON(w, 200, map[string]any{"rows": game.Leaderboard(players, sightings, p.ID, s.look)})
 }
 
 var reImage = regexp.MustCompile(`^[a-f0-9]{16}\.jpg$`)

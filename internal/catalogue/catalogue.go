@@ -31,6 +31,9 @@ type Model struct {
 	Model       string       `json:"model"`
 	Aliases     []string     `json:"aliases"`
 	Generations []Generation `json:"generations"`
+	// Rarity is a hand-set game tier (common, uncommon, rare, exotic) used
+	// for spot points and badges. It is not a market fact.
+	Rarity string `json:"rarity"`
 }
 
 func (m Model) Name() string { return m.Make + " " + m.Model }

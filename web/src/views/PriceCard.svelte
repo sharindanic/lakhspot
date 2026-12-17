@@ -1,6 +1,6 @@
 <script>
   import { api } from '../lib/api.js';
-  import { lakh, day, yearSpan, conditionLabel, CONDITIONS } from '../lib/format.js';
+  import { lakh, day, yearSpan, conditionLabel, CONDITIONS, rarityLabel, rarityPoints } from '../lib/format.js';
 
   // choice = { modelKey, year, generationId, condition, trim } (bindable);
   // estimate is the server's answer for exactly that choice.
@@ -40,6 +40,7 @@
   <header>
     <h2>{model.make}</h2>
     <h1>{model.model}</h1>
+    <div class="status"><span class="tag" class:fill={model.rarity === 'rare' || model.rarity === 'exotic'}>{rarityLabel(model.rarity)}</span><span class="small">{rarityPoints(model.rarity)} spot {rarityPoints(model.rarity) === 1 ? 'point' : 'points'} for a new model</span></div>
     <div class="status"><span class="tag" class:fill={badge.solid}>{badge.tag}</span><span class="small">{badge.text}</span></div>
   </header>
   <div class="lane"></div>

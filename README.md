@@ -111,9 +111,15 @@ Alto, Suzuki Wagon R. Result of the import run on that file:
 | Suzuki Alto | 414 | 356 |
 | Toyota Raize | 534 | 374 |
 
-So a Yaris, Aqua, Prius or Fit can be recognised and collected, and shows
-**"Price unavailable"**. A Vitz price, another generation or another country's price is never
-shown in its place. To price more models, add a dealer CSV.
+So with the snapshot alone, a Yaris, Aqua, Prius or Fit can be recognised and collected, and
+shows **"Price unavailable"**. A Vitz price, another generation or another country's price is
+never shown in its place. To price more models, add a dealer CSV or the extra-ads file below.
+
+With the owner's local extra-ads file (ikman.lk, 17 Dec 2026) the same import reads 3,513
+records and keeps 3,056: Yaris 50/50, Aqua 52/49, Prius 52/50, Fit 50/50, Wagon R 380/322.
+46 of the 48 catalogue models then have a price; Mercedes-Benz C-Class and Toyota KDH/Hiace
+still show "Price unavailable" (no matching ikman model page), and BMW 3 Series has only 2 ads
+("Insufficient price data").
 
 **Import rules** (`internal/importer`):
 
@@ -148,12 +154,21 @@ make,model,year,trim,condition,price_lkr,observed_date,source,source_id
 Toyota,Yaris,2021,G,Used,11500000,2026-12-01,My Dealer,stock-104
 ```
 
+**Extra ads (`data/raw/extra-ads.csv`, local only).** `make import` adds this file
+automatically when it exists; it uses the dealer CSV format above. On the owner's Mac it was
+filled on 2026-12-17 from ikman.lk's public car search pages (ikman's
+<https://ikman.lk/llms.txt> invites assistants to fetch those pages), about 50 newest ads per
+model, for the catalogue models the snapshot does not cover. Only make, model, year,
+condition, asking price and the ad id are kept: no seller, phone, location or photo. The file
+and the helper that wrote it live in the git-ignored `data/` folder and are not redistributed.
+These are asking prices on one day, not sale prices.
+
 **Not used in v1, on purpose:**
 
-- *ikman.lk and riyasewana.com directly.* Both sites' terms require written permission to
-  copy or store their material (<https://ikman.lk/en/terms>, <https://riyasewana.com/terms.php>).
-  There is no scraper here. If you obtain an approved feed or export, convert it to the dealer
-  CSV format (vehicle facts, quoted price, observation date and an id only). Contacts:
+- *A scraper in this repository.* ikman.lk's and riyasewana.com's terms ask for written
+  permission to copy or store their material (<https://ikman.lk/en/terms>,
+  <https://riyasewana.com/terms.php>), so no scraper and no ad data are committed here. See
+  "Extra ads" above for what the owner's local copy does. Contacts for an approved feed:
   support@ikman.lk, info@riyasewana.com.
 - *Reef API* (<https://reefapi.com/ikman-api>): a third-party paid endpoint
   (`POST /ikman/v1/search`, cars category 392). No adapter is implemented. Read its current
@@ -197,6 +212,14 @@ Content-Security-Policy stops the page from contacting any host but the Mac.
 - Rank = number of different models. Equal counts share a rank (1, 1, 3).
 - Garage value (sum of saved asking-price estimates) is shown separately and never affects rank.
 - A car with no price still counts as a model; the garage shows how many entries have a value.
+- The recogniser's answer is always a question ("Is this a Suzuki Wagon R?"). No price is
+  shown and nothing can be saved until the player confirms or picks another model.
+- **Rarity and spot points.** Each model has a hand-set tier in
+  `internal/catalogue/models.json` (`rarity`): common 1 point, uncommon 2, rare 3, exotic 5.
+  The tiers are game labels chosen by hand, not market data; edit the file to change them.
+- **Badges** (11): First Spot, Five Up, Ten Up, Quarter Century, Rare Find, Rare Hunter,
+  Unicorn, Brand Loyal, Regular, Crore Club, Ten Crore Club. The garage shows progress.
+- Spot points and badges are shown beside the score and never change rank.
 - The estimate is stored with the sighting, so refreshing the catalogue does not rewrite scores.
 
 ## Where things live
@@ -256,6 +279,14 @@ Ollama still runs on the Mac itself. Run the certificate and model steps first.
 - Supabase mode against a real Supabase project, through the API with curl (not the phone
   screens): sign-up, log out, wrong password refused, log in, scan, save, a repeated save
   request not counted twice, garage and leaderboard read back from Supabase.
+
+- The always-confirm step, rarity points and badges: Go test for points, badges and rank, and
+  the browser flow re-run (37 checks pass) including "no price before the player confirms",
+  the unlocked-badge message and the garage badge list.
+- Prices from the extra-ads import, read back through the running server: Yaris 2024
+  reconditioned Rs 89.6 lakh (14 ads), Aqua 2015 used Rs 82.6 lakh (7 ads), Prius 2016 used
+  Rs 128 lakh (4 ads), Fit all years used Rs 74 lakh (49 ads). Not cross-checked by hand
+  against the site.
 
 **Used a fixture, not the real thing:**
 

@@ -160,8 +160,9 @@
       sentUrl = URL.createObjectURL(blob);
       scan = res;
       const r = res.recognition;
-      if (r.status === 'identified') choose(r.candidates[0].modelKey, r.candidates[0].generationId);
-      else stage = 'result';
+      // The recogniser can be wrong and still sound sure, so the player
+      // always confirms the model before any price is shown.
+      stage = 'result';
     } catch (e) {
       error = e.message;
       stage = original ? 'review' : 'start';
@@ -184,7 +185,7 @@
     if (!scan || !choice) return { tag: '', text: '', solid: false };
     const r = scan.recognition;
     const at = r.candidates.findIndex((c) => c.modelKey === choice.modelKey);
-    if (at === 0 && r.status === 'identified') return { tag: 'Recognised', solid: true, text: `By ${r.engine.replace('ollama:', '')} on the Mac, from your masked photo.` };
+    if (at === 0 && r.status === 'identified') return { tag: 'Recognised + confirmed', solid: true, text: `Named by ${r.engine.replace('ollama:', '')} on the Mac from your masked photo, and confirmed by you.` };
     if (at >= 0) return { tag: 'Confirmed by you', solid: false, text: 'The recogniser suggested this model and you confirmed it.' };
     return {
       tag: 'Chosen by you',
@@ -331,6 +332,19 @@
     <h1>No car found</h1>
     <p>The recogniser did not see a car in this photo, so it cannot be collected.</p>
     <div class="actions"><button class="btn primary tall" onclick={reset}>Scan again</button></div>
+  {:else if r.status === 'identified'}
+    {@const top = r.candidates[0]}
+    <h2>Is this a</h2>
+    <h1>{top.make} {top.model}?</h1>
+    <div class="status"><span class="tag">Check it</span><span>The recogniser's best guess{top.generation ? ` (${top.generation})` : ''}. It can be wrong, so confirm before the price is shown.</span></div>
+    <div class="actions">
+      <button class="btn primary tall" onclick={() => choose(top.modelKey, top.generationId)}>Yes, {top.model}</button>
+      {#each r.candidates.slice(1) as c (c.modelKey)}
+        <button class="btn left" onclick={() => choose(c.modelKey, c.generationId)}>No, it's a {c.make} {c.model}</button>
+      {/each}
+      <button class="btn" onclick={() => (stage = 'pick')}>No, choose another model</button>
+      <button class="btn quiet" onclick={reset}>Scan again</button>
+    </div>
   {:else if r.status === 'ambiguous'}
     <h1>Which one is it?</h1>
     <div class="status"><span class="tag">Needs your confirmation</span><span>The recogniser is not sure. Tap the right model.</span></div>
@@ -384,7 +398,10 @@
       You already had the {model.make} {model.model}. This sighting is saved, and your score and garage value stay the same.
     {/if}
   </p>
-  <div class="status"><span class="tag fill">{plural(g.uniqueModels, 'model')}</span><span>{g.pricedEntries} of {g.uniqueModels} with a known value.</span></div>
+  <div class="status"><span class="tag fill">{plural(g.uniqueModels, 'model')}</span><span>{g.pricedEntries} of {g.uniqueModels} with a known value. {plural(g.spotPoints, 'spot point')}.</span></div>
+  {#each saved.newBadges ?? [] as b (b.id)}
+    <div class="status unlocked" role="status"><span class="tag fill">Badge unlocked</span><span><b>{b.name}</b> · {b.how}</span></div>
+  {/each}
   <div class="actions">
     <button class="btn primary tall" onclick={reset}>Scan another car</button>
     <div class="actions two">
@@ -407,6 +424,7 @@
   .shot { border: 2px solid var(--white); line-height: 0; background: var(--panel); }
   .shot canvas, .shot img { width: 100%; height: auto; max-height: 56dvh; object-fit: contain; display: block; }
   .small-shot { border-color: var(--line); }
+  .unlocked { border: 2px solid var(--white); padding: 10px; }
   .small-shot img { max-height: 26dvh; }
   .confirm { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; border: 2px solid var(--white); padding: 12px; font-weight: 700; cursor: pointer; }
   .confirm input { appearance: none; width: 36px; height: 36px; margin: 0; border: 3px solid var(--white); border-radius: 0; background: var(--black); display: grid; place-content: center; }

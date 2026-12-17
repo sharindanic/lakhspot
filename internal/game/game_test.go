@@ -41,7 +41,7 @@ func TestLeaderboardTiesAndValueSeparate(t *testing.T) {
 		s("3", "b", "m1", "1", priced), s("4", "b", "m2", "2", priced),
 		s("5", "c", "m1", "1", `{"status":"ok","medianLkr":90000000}`),
 	}
-	rows := Leaderboard(players, all, "c")
+	rows := Leaderboard(players, all, "c", nil)
 	want := []struct {
 		nick string
 		rank int
@@ -54,5 +54,46 @@ func TestLeaderboardTiesAndValueSeparate(t *testing.T) {
 	// The richest garage (Cat) does not outrank more models.
 	if !rows[2].IsYou || rows[2].GarageValueLkr != 90_000_000 || rows[0].GarageValueLkr != 14_000_000 {
 		t.Fatalf("values: %+v", rows)
+	}
+}
+
+func TestRarityPointsAndBadges(t *testing.T) {
+	look := Lookup(func(k string) Info {
+		switch k {
+		case "bmw":
+			return Info{Make: "BMW", Rarity: Exotic}
+		case "chr":
+			return Info{Make: "Toyota", Rarity: Rare}
+		}
+		return Info{Make: "Toyota", Rarity: ""}
+	})
+	all := []store.Sighting{
+		s("1", "a", "vitz", "1", priced), s("2", "a", "vitz", "2", priced), s("3", "a", "vitz", "3", priced),
+		s("4", "a", "chr", "4", unpriced),
+	}
+	before := BuildGarage("a", all)
+	Decorate(&before, look)
+	if before.SpotPoints != 4 || before.Entries[1].Rarity != Rare || before.Entries[0].Rarity != Common {
+		t.Fatalf("points/rarity: %+v", before)
+	}
+	earned := map[string]bool{}
+	for _, b := range before.Badges {
+		earned[b.ID] = b.Earned
+	}
+	if !earned["first-spot"] || !earned["rare-find"] || !earned["regular"] || earned["unicorn"] || earned["five-up"] || earned["crore-club"] {
+		t.Fatalf("badges: %v", before.Badges)
+	}
+	all = append(all, s("5", "a", "bmw", "5", `{"status":"ok","medianLkr":20000000}`))
+	after := BuildGarage("a", all)
+	Decorate(&after, look)
+	nb := NewBadges(before, after)
+	if after.SpotPoints != 9 || len(nb) != 2 || nb[0].ID != "unicorn" || nb[1].ID != "crore-club" {
+		t.Fatalf("after: points %d new %v", after.SpotPoints, nb)
+	}
+	// Points never change rank: more models still wins.
+	rows := Leaderboard([]store.Player{{ID: "a", Nickname: "A"}, {ID: "b", Nickname: "B"}},
+		append(all, s("6", "b", "m1", "1", unpriced), s("7", "b", "m2", "1", unpriced), s("8", "b", "m3", "1", unpriced), s("9", "b", "m4", "1", unpriced)), "a", look)
+	if rows[0].Nickname != "B" || rows[0].SpotPoints != 4 || rows[1].SpotPoints != 9 {
+		t.Fatalf("rows: %+v", rows)
 	}
 }

@@ -23,7 +23,7 @@
 </script>
 
 <h1>Leaderboard</h1>
-<p class="mute">Ranked by different models spotted. Garage value is shown beside it and does not change rank.</p>
+<p class="mute">Ranked by different models spotted. Garage value, spot points and badges are shown beside it and do not change rank.</p>
 {#if error}<div class="alert" role="alert"><b>Not updated</b>{error}</div>{/if}
 {#if rows}
   {#if rows.every((r) => r.uniqueModels === 0)}
@@ -38,6 +38,7 @@
           {#if r.isYou}<span class="tag fill">You</span>{/if}
           <span class="small mute">
             {#if r.pricedEntries > 0}Rs {lakh(r.garageValueLkr)} lakh from {r.pricedEntries} priced{:else}No priced cars yet{/if}
+            · {r.spotPoints} pts · {r.badgesEarned} {r.badgesEarned === 1 ? 'badge' : 'badges'}
           </span>
         </span>
         <span class="count"><span class="num">{r.uniqueModels}</span><span class="small mute">{r.uniqueModels === 1 ? 'model' : 'models'}</span></span>

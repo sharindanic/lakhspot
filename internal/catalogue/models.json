@@ -13,7 +13,8 @@
      "yearFrom": 2020,
      "yearTo": null
     }
-   ]
+   ],
+   "rarity": "uncommon"
   },
   {
    "key": "toyota-aqua",
@@ -35,7 +36,8 @@
      "yearFrom": 2021,
      "yearTo": null
     }
-   ]
+   ],
+   "rarity": "common"
   },
   {
    "key": "toyota-prius",
@@ -67,14 +69,16 @@
      "yearFrom": 2023,
      "yearTo": null
     }
-   ]
+   ],
+   "rarity": "uncommon"
   },
   {
    "key": "toyota-vitz",
    "make": "Toyota",
    "model": "Vitz",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "common"
   },
   {
    "key": "toyota-axio",
@@ -83,28 +87,32 @@
    "aliases": [
     "toyota corolla axio"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "common"
   },
   {
    "key": "toyota-premio",
    "make": "Toyota",
    "model": "Premio",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "common"
   },
   {
    "key": "toyota-allion",
    "make": "Toyota",
    "model": "Allion",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "toyota-corolla",
    "make": "Toyota",
    "model": "Corolla",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "common"
   },
   {
    "key": "toyota-raize",
@@ -118,7 +126,8 @@
      "yearFrom": 2019,
      "yearTo": null
     }
-   ]
+   ],
+   "rarity": "uncommon"
   },
   {
    "key": "toyota-c-hr",
@@ -128,14 +137,16 @@
     "toyota chr",
     "toyota ch r"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "toyota-passo",
    "make": "Toyota",
    "model": "Passo",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "toyota-land-cruiser-prado",
@@ -144,14 +155,16 @@
    "aliases": [
     "toyota prado"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "exotic"
   },
   {
    "key": "toyota-hilux",
    "make": "Toyota",
    "model": "Hilux",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "toyota-kdh-hiace",
@@ -161,7 +174,8 @@
     "toyota hiace",
     "toyota kdh"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "common"
   },
   {
    "key": "suzuki-wagon-r",
@@ -192,7 +206,8 @@
      "yearFrom": 2017,
      "yearTo": null
     }
-   ]
+   ],
+   "rarity": "common"
   },
   {
    "key": "suzuki-alto",
@@ -203,42 +218,48 @@
     "suzuki alto 800",
     "maruti suzuki alto"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "common"
   },
   {
    "key": "suzuki-swift",
    "make": "Suzuki",
    "model": "Swift",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "suzuki-every",
    "make": "Suzuki",
    "model": "Every",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "suzuki-spacia",
    "make": "Suzuki",
    "model": "Spacia",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "suzuki-hustler",
    "make": "Suzuki",
    "model": "Hustler",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "suzuki-celerio",
    "make": "Suzuki",
    "model": "Celerio",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "suzuki-maruti-800",
@@ -248,7 +269,8 @@
     "maruti 800",
     "suzuki maruti"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "common"
   },
   {
    "key": "honda-fit",
@@ -283,7 +305,8 @@
      "yearFrom": 2020,
      "yearTo": null
     }
-   ]
+   ],
+   "rarity": "common"
   },
   {
    "key": "honda-vezel",
@@ -306,21 +329,24 @@
      "yearFrom": 2021,
      "yearTo": null
     }
-   ]
+   ],
+   "rarity": "common"
   },
   {
    "key": "honda-civic",
    "make": "Honda",
    "model": "Civic",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "honda-grace",
    "make": "Honda",
    "model": "Grace",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "honda-cr-v",
@@ -329,14 +355,16 @@
    "aliases": [
     "honda crv"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "honda-insight",
    "make": "Honda",
    "model": "Insight",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "honda-n-wgn",
@@ -345,21 +373,24 @@
    "aliases": [
     "honda nwgn"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "nissan-leaf",
    "make": "Nissan",
    "model": "Leaf",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "nissan-march",
    "make": "Nissan",
    "model": "March",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "nissan-x-trail",
@@ -368,21 +399,24 @@
    "aliases": [
     "nissan xtrail"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "nissan-sunny",
    "make": "Nissan",
    "model": "Sunny",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "nissan-dayz",
    "make": "Nissan",
    "model": "Dayz",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "mitsubishi-montero",
@@ -391,77 +425,88 @@
    "aliases": [
     "mitsubishi pajero"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "exotic"
   },
   {
    "key": "mitsubishi-lancer",
    "make": "Mitsubishi",
    "model": "Lancer",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "mitsubishi-outlander",
    "make": "Mitsubishi",
    "model": "Outlander",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "daihatsu-mira",
    "make": "Daihatsu",
    "model": "Mira",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "perodua-axia",
    "make": "Perodua",
    "model": "Axia",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "perodua-bezza",
    "make": "Perodua",
    "model": "Bezza",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "micro-panda",
    "make": "Micro",
    "model": "Panda",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "tata-nano",
    "make": "Tata",
    "model": "Nano",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "kia-sportage",
    "make": "Kia",
    "model": "Sportage",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "kia-picanto",
    "make": "Kia",
    "model": "Picanto",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "uncommon"
   },
   {
    "key": "hyundai-tucson",
    "make": "Hyundai",
    "model": "Tucson",
    "aliases": [],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "mazda-3",
@@ -471,7 +516,8 @@
     "mazda axela",
     "mazda3"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "rare"
   },
   {
    "key": "bmw-3-series",
@@ -482,7 +528,8 @@
     "bmw 318i",
     "bmw 320d"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "exotic"
   },
   {
    "key": "mercedes-benz-c-class",
@@ -495,7 +542,8 @@
     "mercedes c200",
     "mercedes c180"
    ],
-   "generations": []
+   "generations": [],
+   "rarity": "exotic"
   }
  ]
 }

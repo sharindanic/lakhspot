@@ -39,3 +39,7 @@ export function requestId() {
   crypto.getRandomValues(b);
   return 'r-' + Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
 }
+
+const RARITY = { common: ['Common', 1], uncommon: ['Uncommon', 2], rare: ['Rare', 3], exotic: ['Exotic', 5] };
+export const rarityLabel = (r) => (RARITY[r] ?? RARITY.common)[0];
+export const rarityPoints = (r) => (RARITY[r] ?? RARITY.common)[1];

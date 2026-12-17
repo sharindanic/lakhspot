@@ -19,6 +19,8 @@ type Entry struct {
 	Scoring   store.Sighting   `json:"scoring"`
 	Sightings []store.Sighting `json:"sightings"`
 	ValueLkr  *int64           `json:"valueLkr"` // nil when the model had no usable price
+	Rarity    string           `json:"rarity"`
+	Points    int              `json:"points"`
 }
 
 type Garage struct {
@@ -28,6 +30,9 @@ type Garage struct {
 	GarageValueLkr int64   `json:"garageValueLkr"`
 	SightingCount  int     `json:"sightingCount"`
 	Entries        []Entry `json:"entries"`
+	SpotPoints     int     `json:"spotPoints"`
+	BadgesEarned   int     `json:"badgesEarned"`
+	Badges         []Badge `json:"badges"`
 }
 
 func value(s store.Sighting) *int64 {
@@ -86,17 +91,23 @@ type Row struct {
 	UniqueModels   int    `json:"uniqueModels"`
 	PricedEntries  int    `json:"pricedEntries"`
 	GarageValueLkr int64  `json:"garageValueLkr"`
+	SpotPoints     int    `json:"spotPoints"`
+	BadgesEarned   int    `json:"badgesEarned"`
 	IsYou          bool   `json:"isYou"`
 }
 
-// Leaderboard ranks by unique model count only. Equal counts share a rank
+// Leaderboard ranks by unique model count only. Spot points and badges are
+// shown alongside and never affect rank.
+// Equal counts share a rank
 // ("1, 1, 3"). Garage value is reported alongside and never affects rank.
-func Leaderboard(players []store.Player, sightings []store.Sighting, you string) []Row {
+func Leaderboard(players []store.Player, sightings []store.Sighting, you string, look Lookup) []Row {
 	rows := make([]Row, 0, len(players))
 	for _, p := range players {
 		g := BuildGarage(p.ID, sightings)
+		Decorate(&g, look)
 		rows = append(rows, Row{PlayerID: p.ID, Nickname: p.Nickname, UniqueModels: g.UniqueModels,
-			PricedEntries: g.PricedEntries, GarageValueLkr: g.GarageValueLkr, IsYou: p.ID == you})
+			PricedEntries: g.PricedEntries, GarageValueLkr: g.GarageValueLkr,
+			SpotPoints: g.SpotPoints, BadgesEarned: g.BadgesEarned, IsYou: p.ID == you})
 	}
 	sort.SliceStable(rows, func(i, j int) bool {
 		if rows[i].UniqueModels != rows[j].UniqueModels {

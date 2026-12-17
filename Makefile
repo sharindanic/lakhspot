@@ -10,8 +10,10 @@ build:
 	go build -o bin/lakhspot ./cmd/server
 	go build -o bin/lakhspot-import ./cmd/import
 
-import: build     ## first time: make import ARGS=-fetch
-	./bin/lakhspot-import $(ARGS)
+EXTRA_CSV := $(wildcard data/raw/extra-ads.csv)
+
+import: build     ## first time: make import ARGS=-fetch. Adds data/raw/extra-ads.csv when present.
+	./bin/lakhspot-import $(if $(EXTRA_CSV),-csv $(EXTRA_CSV)) $(ARGS)
 
 run: build
 	./bin/lakhspot
