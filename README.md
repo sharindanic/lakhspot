@@ -1,7 +1,8 @@
-# LakhSpot
+# LakhSpot: Sri Lanka car price finder and car spotting game
 
-Car spotting for Sri Lankan roads. Point your phone at a car, see what that model is
-**advertised for in Sri Lanka (in lakh)**, and add it to your garage. Friends on the same
+Find Sri Lankan car prices by model. Point your phone at a car, the app recognises the
+make and model, and shows what that model is **advertised for in Sri Lanka (LKR, in lakh)**.
+Then add it to your garage. Friends on the same
 Wi-Fi join with a QR code and compete on a leaderboard.
 
 - Runs on your Mac. Phones open it in Safari: nothing to install, no sticker on any car.
