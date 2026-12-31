@@ -2,6 +2,7 @@
 # Creates an HTTPS certificate for this Mac's current Wi-Fi address and
 # hostname, signed by a local mkcert CA. Run again if the Mac's IP changes.
 # The CA private key never leaves mkcert's own folder on this Mac.
+
 set -eu
 cd "$(dirname "$0")/.."
 command -v mkcert >/dev/null || { echo "mkcert is missing. Install it:  brew install mkcert"; exit 1; }
