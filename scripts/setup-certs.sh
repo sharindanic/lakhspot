@@ -16,6 +16,7 @@ for IF in $(ifconfig -l); do
   IP="$(ipconfig getifaddr "$IF" 2>/dev/null || true)"
   [ -n "$IP" ] && HOSTS="$HOSTS $IP"
 done
+
 # shellcheck disable=SC2086
 mkcert -cert-file "$DIR/cert.pem" -key-file "$DIR/key.pem" $HOSTS
 chmod 600 "$DIR/key.pem"
