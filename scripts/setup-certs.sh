@@ -11,7 +11,6 @@ mkdir -p "$DIR"
 chmod 700 "$DIR"
 
 mkcert -install
-
 HOSTS="localhost 127.0.0.1"
 NAME="$(scutil --get LocalHostName 2>/dev/null || hostname -s)"
 [ -n "$NAME" ] && HOSTS="$HOSTS $NAME.local"
