@@ -5,7 +5,6 @@
 set -eu
 cd "$(dirname "$0")/.."
 command -v mkcert >/dev/null || { echo "mkcert is missing. Install it:  brew install mkcert"; exit 1; }
-
 DIR="${LAKHSPOT_DATA:-data}/certs"
 mkdir -p "$DIR"
 chmod 700 "$DIR"
