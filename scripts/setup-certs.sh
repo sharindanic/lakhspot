@@ -20,6 +20,7 @@ done
 # shellcheck disable=SC2086
 mkcert -cert-file "$DIR/cert.pem" -key-file "$DIR/key.pem" $HOSTS
 chmod 600 "$DIR/key.pem"
+
 # Public CA certificate only, for the phone to trust. Never the CA key.
 cp "$(mkcert -CAROOT)/rootCA.pem" "$DIR/rootCA.pem"
 echo
