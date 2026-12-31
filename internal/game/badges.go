@@ -1,6 +1,5 @@
 package game
 import "fmt"
-
 // Rarity tiers are hand-set game labels in the catalogue (models.json), not
 // market facts. Spot points and badges are extras shown beside the score:
 // rank is still decided by unique model count alone.
