@@ -24,7 +24,6 @@ func Points(rarity string) int {
 
 // Info is what the game needs to know about a model.
 type Info struct{ Make, Rarity string }
-
 // Lookup returns the info for a model key. A nil Lookup, or an unknown key,
 // means a common car of no particular make.
 type Lookup func(modelKey string) Info
@@ -39,7 +38,6 @@ func (l Lookup) get(key string) Info {
 	}
 	return i
 }
-
 type Badge struct {
 	ID     string `json:"id"`
 	Name   string `json:"name"`
@@ -49,9 +47,7 @@ type Badge struct {
 	Need   int64  `json:"need"`
 	Unit   string `json:"unit"` // "" for a plain count, "lakh" for value
 }
-
 const lakh = 100_000
-
 // Decorate fills in rarity, spot points and badges on a built garage.
 func Decorate(g *Garage, look Lookup) {
 	var models, rarePlus, exotic, bestMake, bestRepeat int64
@@ -99,7 +95,6 @@ func Decorate(g *Garage, look Lookup) {
 		}
 	}
 }
-
 // NewBadges lists badges earned in after that were not earned in before.
 func NewBadges(before, after Garage) []Badge {
 	had := map[string]bool{}
