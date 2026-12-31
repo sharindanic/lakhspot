@@ -9,7 +9,6 @@ const (
 	Rare     = "rare"
 	Exotic   = "exotic"
 )
-
 // Points is what one collected model of each tier is worth.
 func Points(rarity string) int {
 	switch rarity {
