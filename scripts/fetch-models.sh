@@ -14,6 +14,7 @@ if [ -f "$DEST" ] && [ "$(shasum -a 256 "$DEST" | cut -d' ' -f1)" = "$SHA" ]; th
 fi
 curl -fL --max-time 300 -o "$DEST.part" "$URL"
 GOT="$(shasum -a 256 "$DEST.part" | cut -d' ' -f1)"
+
 if [ "$GOT" != "$SHA" ]; then
   rm -f "$DEST.part"
   echo "Checksum mismatch for the plate detector; refusing to use it." >&2
