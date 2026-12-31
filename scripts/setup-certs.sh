@@ -25,4 +25,6 @@ chmod 600 "$DIR/key.pem"
 cp "$(mkcert -CAROOT)/rootCA.pem" "$DIR/rootCA.pem"
 echo
 echo "Certificate covers: $HOSTS"
+
 echo "Next: start the server, then open the phone setup address it prints."
+echo "Everything is fine now continue it they way u done so far..."
