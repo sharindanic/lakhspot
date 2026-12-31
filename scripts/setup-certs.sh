@@ -9,7 +9,6 @@ command -v mkcert >/dev/null || { echo "mkcert is missing. Install it:  brew ins
 DIR="${LAKHSPOT_DATA:-data}/certs"
 mkdir -p "$DIR"
 chmod 700 "$DIR"
-
 mkcert -install
 HOSTS="localhost 127.0.0.1"
 NAME="$(scutil --get LocalHostName 2>/dev/null || hostname -s)"
